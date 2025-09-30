@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>FORMULARIO COMPUTADORA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      margin: 10px; 
+      background: #f0f0f0;
+    }
+    h2 { text-align: center; margin-bottom: 20px; }
+    form { 
+      max-width: 500px; 
+      margin: auto;
+      padding: 20px; 
+      border: 1px solid #ccc; 
+      border-radius: 10px; 
+      background: #fff; 
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    label { 
+      display: block; 
+      margin-top: 15px; 
+      font-weight: bold; 
+    }
+    input[type="text"], input[type="date"], textarea { 
+      width: 100%; 
+      padding: 12px; 
+      margin-top: 5px; 
+      border: 1px solid #ccc; 
+      border-radius: 6px; 
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    textarea { min-height: 80px; }
+    .radio-group { 
+      display: flex; 
+      flex-wrap: wrap; 
+      gap: 8px; 
+      margin-top: 5px; 
+    }
+    .radio-group label { 
+      flex: 1 1 45%; 
+      text-align: center; 
+      background: #db3434; 
+      color: white; 
+      padding: 12px 0; 
+      border-radius: 8px; 
+      cursor: pointer; 
+      user-select: none; 
+      font-size: 14px;
+    }
+    .radio-group input[type="radio"] { display: none; }
+    .radio-group input[type="radio"]:checked + span {
+      background: #48b929;
+    }
+    button { 
+      width: 100%; 
+      margin-top: 20px; 
+      padding: 15px; 
+      background: #ae2727; 
+      color: white; 
+      border: none; 
+      border-radius: 8px; 
+      font-size: 16px;
+      cursor: pointer; 
+    }
+    button:hover { background: #1e8449; }
+    pre { 
+      background: #eee; 
+      padding: 10px; 
+      border-radius: 6px; 
+      max-width: 500px; 
+      margin: 20px auto; 
+      overflow-x: auto;
+    }
+
+    /* Ajustes responsivos */
+    @media (max-width: 480px) {
+      .radio-group label { flex: 1 1 100%; font-size: 16px; }
+      input[type="text"], input[type="date"], textarea { font-size: 16px; padding: 10px; }
+      button { font-size: 18px; padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <h2>PRUEBA ENVIO DE DATOS</h2>
+
+  <form id="dataForm">
+    <label>UBICACION:<input type="text" name="UBI"></label>
+    <label>FECHA REPORTE:<input type="date" name="FECHA_REP"></label>
+    <label>CLIENTE:<input type="text" name="CLIENTE" required></label>
+    <label>NUMERO SERIE:<input type="text" name="SERIE"></label>
+    <label>AREA UBICACION:<input type="text" name="A_U"></label>
+
+    <label>CAPACIDAD:</label>
+    <div class="radio-group">
+      <label><input type="radio" name="CAP" value="2.5 L"><span>2.5 L</span></label>
+      <label><input type="radio" name="CAP" value="4.5 L"><span>4.5 L</span></label>
+      <label><input type="radio" name="CAP" value="6.2 L"><span>6.2 L</span></label>
+      <label><input type="radio" name="CAP" value="9.2 L"><span>9.2 L</span></label>
+      <label><input type="radio" name="CAP" value="35 KG"><span>35 KG</span></label>
+      <label><input type="radio" name="CAP" value="50 KG"><span>50 KG</span></label>
+      <label><input type="radio" name="CAP" value="70 KG"><span>70 KG</span></label>
+    </div>
+
+    <label>EQUIPO:</label>
+    <div class="radio-group">
+      <label><input type="radio" name="EQUIP" value="PQS"><span>PQS</span></label>
+      <label><input type="radio" name="EQUIP" value="CO2"><span>CO2</span></label>
+      <label><input type="radio" name="EQUIP" value="AFF"><span>AFF</span></label>
+      <label><input type="radio" name="EQUIP" value="AGENTE LIMPIO"><span>Agente Limpio</span></label>
+      <label><input type="radio" name="EQUIP" value="H2O"><span>H2O</span></label>
+      <label><input type="radio" name="EQUIP" value="TIPO K"><span>Tipo K</span></label>
+      <label><input type="radio" name="EQUIP" value="CLASE D"><span>Clase D</span></label>
+    </div>
+
+    <label>FECHA RECARGA:<input type="date" name="RECAR"></label>
+
+    <label>MANOMETRO:</label>
+    <div class="radio-group">
+      <label><input type="radio" name="MAN" value="OK"><span>OK</span></label>
+      <label><input type="radio" name="MAN" value="NO OK"><span>NO OK</span></label>
+    </div>
+    <label>Observación MANOMETRO:<input type="text" name="MAN_OB"></label>
+
+    <label>CILINDRO:</label>
+    <div class="radio-group">
+      <label><input type="radio" name="CILIN" value="OK"><span>OK</span></label>
+      <label><input type="radio" name="CILIN" value="NO OK"><span>NO OK</span></label>
+    </div>
+    <label>Observación CILINDRO:<input type="text" name="CILIN_OB"></label>
+
+    <label>SEGURO DE OP:</label>
+    <div class="radio-group">
+      <label><input type="radio" name="SEGURO" value="OK"><span>OK</span></label>
+      <label><input type="radio" name="SEGURO" value="NO OK"><span>NO OK</span></label>
+    </div>
+    <label>Observación SEGURO DE OP:<input type="text" name="SEGURO_OB"></label>
+
+    <label>SEÑALAMIENTO:</label>
+    <div class="radio-group">
+      <label><input type="radio" name="SENALAMIENTO" value="OK"><span>OK</span></label>
+      <label><input type="radio" name="SENALAMIENTO" value="NO OK"><span>NO OK</span></label>
+    </div>
+    <label>Observación SEÑALAMIENTO:<input type="text" name="SENALAMIENTO_OB"></label>
+
+    <label>DESPEJADO:</label>
+    <div class="radio-group">
+      <label><input type="radio" name="DESPEJADO" value="OK"><span>OK</span></label>
+      <label><input type="radio" name="DESPEJADO" value="NO OK"><span>NO OK</span></label>
+    </div>
+    <label>Observación DESPEJADO:<input type="text" name="DESPEJADO_OB"></label>
+
+    <label>GABINETE:</label>
+    <div class="radio-group">
+      <label><input type="radio" name="GABINETE" value="OK"><span>OK</span></label>
+      <label><input type="radio" name="GABINETE" value="NO OK"><span>NO OK</span></label>
+    </div>
+    <label>Observación GABINETE:<input type="text" name="GABINETE_OB"></label>
+
+    <label>Comentario General:<textarea name="COMENT_GEN"></textarea></label>
+
+    <button type="submit">Enviar</button>
+  </form>
+
+  <h3>Respuesta del servidor:</h3>
+  <pre id="response">Esperando envío...</pre>
+
+  <script>
+    const scriptURL = "https://script.google.com/macros/s/AKfycbzvAD1AVmz2OW1yxh0Gd5pAq9_uzvzXHBwHQos-pSTE3LipTEypy4ICLdUGDDJcyLPl/exec";
+
+    document.getElementById("dataForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      document.getElementById("response").innerText = "⏳ Enviando datos...";
+      fetch(scriptURL, { method: "POST", body: formData })
+        .then(r => r.text())
+        .then(txt => {
+          document.getElementById("response").innerText = "✅ Respuesta: " + txt;
+          this.reset();
+        })
+        .catch(err => { document.getElementById("response").innerText = "❌ Error: " + err; });
+    });
+  </script>
+</body>
+</html>
